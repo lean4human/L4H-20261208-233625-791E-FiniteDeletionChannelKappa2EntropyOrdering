@@ -24,6 +24,30 @@
           "value": "若位置统计量能决定有限长度的后验熵排序，则比较所有同长度输出串时可省去对全部输入串的嵌入计数。严格的逆序反例揭示了该统计量在有限长度情形中的局限。"
         }
       },
+      "review": {
+        "boundary_cases": "The no-deletion case has zero entropy for each output. The empty output has no pair with different coefficients. At two equal coefficient values the formal implication has a false premise.",
+        "correspondence": {
+          "conclusion": "For each admissible pair, κ²(v) < κ²(u) implies H_n(u) ≤ H_n(v).",
+          "correspondence": "List.sublists preserves index-mask multiplicities, the entropy sum extends the compatible support by zeros, and a shift to zero-based indices gives the identical two binomial factors.",
+          "definitions": "Projection-mask multiplicity and posterior Shannon entropy in bits are §III-A(d)–(g) and equations (1)–(3). The positional coefficient is equation (11) of §IV-D.",
+          "hypotheses": "Uniform binary input, uniform deletion mask conditional on its size, positive output length m, finite input length n > m and equal output lengths.",
+          "reviewer": "site-review-ZjzhJFY3rJEYle5f5wMDVdcG9p_zUjqIxFMkoZPgwUc",
+          "scope": "The last sentence of §V addresses the finite pairwise comparison. Conjecture IV.4 addresses coefficient minimization, and the preceding sentences of §V address asymptotic extrema.",
+          "source_statement": "arXiv:1807.11609v1, §V final sentence, p. 10, asks for the entropy ordering of finite words determined by κ². Section IV-E.3 and Table I supply the inverse direction."
+        },
+        "dependencies": "arXiv:1807.11609v1 §III-A, §IV-D, §IV-E.3 and §V. The frozen Lean environment is v4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Finite binary strings are represented by Fin k → Bool. Naturals encode lengths and mask counts, and reals encode the normalized entropy.",
+        "evidence": {
+          "audit_sha256": "299f5c4d18cc93c638805d99c17a591d8b63d52975aa4e931030e3ffc863bf23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58d23dd99d2890565972925ccc8a62c10128571cd5f3735d76a2f5d67b420e70"
+        },
+        "nonvacuity": "Table I covers positive lengths m = 5, n = 8. The two output words 00100 and 01110 at those lengths have distinct coefficients.",
+        "preparer": "site-publication-63c3d2627d5267b6331341b4241060d102ca2e06",
+        "reviewer": "site-review-ZjzhJFY3rJEYle5f5wMDVdcG9p_zUjqIxFMkoZPgwUc",
+        "source_sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f",
+        "target_digest": "f9e360a0b4914e60c45ff47aaa3b6ee02a6e996c1c658cebb8b46ab905f0874b"
+      },
       "source": {
         "authors": [
           "Arash Atashpendar",
@@ -37,7 +61,7 @@
         "revision": "63c3d2627d5267b6331341b4241060d102ca2e06",
         "sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9e360a0b4914e60c45ff47aaa3b6ee02a6e996c1c658cebb8b46ab905f0874b"
     }
   }
