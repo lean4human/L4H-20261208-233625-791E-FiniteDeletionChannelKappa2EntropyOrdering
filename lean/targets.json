@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233625-791E-FiniteDeletionChannelKappa2EntropyOrdering",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $1\\le m<n$ be integers. A binary input word $y\\in\\{0,1\\}^n$ is chosen uniformly at random and $n-m$ of its positions are deleted independently of its letters, with all deletion masks of this size equally likely. For a received word $x\\in\\{0,1\\}^m$, write\n$$\\omega_x(y)=\\#\\{(i_1,\\ldots,i_m):1\\le i_1<\\cdots<i_m\\le n,\\ y_{i_j}=x_j\\text{ for every }j\\}.$$\nEach distinct index mask is counted separately. Put\n$$\\mu_{n,m}=\\binom{n}{m}2^{n-m},\\qquad p_x(y)=\\frac{\\omega_x(y)}{\\mu_{n,m}},\\qquad H_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_x(y)\\log_2 p_x(y),$$\nwith $0\\log_2 0=0$. Define the positional autocorrelation coefficient by\n$$\\kappa^2(x)=\\sum_{r=1}^m\\sum_{s=1}^m\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.$$\nIs it true that for every $1\\le m<n$ and every pair $u,v\\in\\{0,1\\}^m$,\n$$\\kappa^2(u)>\\kappa^2(v)\\quad\\Longrightarrow\\quad H_n(u)\\le H_n(v)?$$\nThis is the weak inverse ordering indicated by the descending $\\kappa^2$ column in Table I of the source. The target compares strictly different coefficients.",
+          "title": "Atashpendar–Mestel–Roscoe–Ryan question on finite deletion-channel entropy ordering by positional autocorrelation",
+          "value": "A positional statistic that determined the finite posterior entropy ordering would allow comparison of all output words of a given length without evaluating every input embedding count. A strict inverse-order counterexample identifies a limitation of that statistic in the finite regime."
+        },
+        "zh": {
+          "statement": "设整数 $m,n$ 满足 $1\\le m<n$。从 $\\{0,1\\}^n$ 中均匀随机选取二进制输入串 $y$，删除与字母取值无关的 $n-m$ 个位置，且所有该大小的删除掩码等可能。对于接收串 $x\\in\\{0,1\\}^m$，记\n$$\\omega_x(y)=\\#\\{(i_1,\\ldots,i_m):1\\le i_1<\\cdots<i_m\\le n,\\ y_{i_j}=x_j\\text{ 对所有 }j\\text{ 成立}\\}.$$\n每个不同的下标掩码分别计数。令\n$$\\mu_{n,m}=\\binom{n}{m}2^{n-m},\\qquad p_x(y)=\\frac{\\omega_x(y)}{\\mu_{n,m}},\\qquad H_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_x(y)\\log_2 p_x(y),$$\n约定 $0\\log_2 0=0$。定义位置自相关系数\n$$\\kappa^2(x)=\\sum_{r=1}^m\\sum_{s=1}^m\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.$$\n问对所有 $1\\le m<n$ 和任意一对 $u,v\\in\\{0,1\\}^m$，是否均有\n$$\\kappa^2(u)>\\kappa^2(v)\\quad\\Longrightarrow\\quad H_n(u)\\le H_n(v)?$$\n这是原文表 I 中按 $\\kappa^2$ 降序排列所体现的弱逆序关系。目标比较系数严格不同的情形。",
+          "title": "Atashpendar–Mestel–Roscoe–Ryan 的有限删除信道熵与位置自相关系数排序问题",
+          "value": "若位置统计量能决定有限长度的后验熵排序，则比较所有同长度输出串时可省去对全部输入串的嵌入计数。严格的逆序反例揭示了该统计量在有限长度情形中的局限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arash Atashpendar",
+          "David Mestel",
+          "A. W. Roscoe",
+          "Peter Y. A. Ryan"
+        ],
+        "locator": "arXiv:1807.11609v1, p. 10, §V final sentence and §IV-E.3 Table I. Definitions: pp. 3–4, §III-A(f)–(g), equations (1)–(3); p. 7, equation (11).",
+        "path": "README.md",
+        "prior_credit": "Atashpendar, Mestel, Roscoe and Ryan posed the finite ordering question in 2018 and proved asymptotic entropy minimization by constant output strings in Theorem IV.6. The TrureTuring project has a formal refutation at the pinned revision 28ebd83de70cc263bb273b1f5140cffafc25301c, D5.S3.Entropy.DeletionChannelEntropyOrdering.result, using n=8, m=5, u=00100 and v=01110. The proposed weak ordering fails strictly at these parameters.",
+        "revision": "63c3d2627d5267b6331341b4241060d102ca2e06",
+        "sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f"
+      },
+      "state": "preparing",
+      "target_digest": "f9e360a0b4914e60c45ff47aaa3b6ee02a6e996c1c658cebb8b46ab905f0874b"
+    }
+  }
 }
