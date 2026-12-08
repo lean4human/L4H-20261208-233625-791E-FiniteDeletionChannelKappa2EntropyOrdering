@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every $1\\le m<n$ and every pair $u,v\\in\\{0,1\\}^m$",
+      "id": "word-domain",
+      "lean_fragment": "∀ m n : ℕ, 1 ≤ m → m < n →\n    ∀ u v : Fin m → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each distinct index mask is counted separately.",
+      "id": "embedding-count",
+      "lean_fragment": "((List.ofFn y).sublists.filter (fun s => s = List.ofFn x)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mu_{n,m}=\\binom{n}{m}2^{n-m},\\qquad p_x(y)=\\frac{\\omega_x(y)}{\\mu_{n,m}},\\qquad H_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_x(y)\\log_2 p_x(y),$$",
+      "id": "posterior-entropy",
+      "lean_fragment": "  (∑ y : Fin n → Bool,\n    Real.negMulLog ((deletionEmbeddingCount x y : ℝ) /\n      ((Nat.choose n m * 2 ^ (n - m) : ℕ) : ℝ))) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\kappa^2(x)=\\sum_{r=1}^m\\sum_{s=1}^m\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.$$",
+      "id": "positional-autocorrelation",
+      "lean_fragment": "  ∑ r : Fin m, ∑ s : Fin m,\n    if x r = x s then\n      Nat.choose (r.val + s.val) r.val *\n        Nat.choose (2 * m - 2 - r.val - s.val) (m - 1 - r.val)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\kappa^2(u)>\\kappa^2(v)\\quad\\Longrightarrow\\quad H_n(u)\\le H_n(v)?$$",
+      "id": "finite-inverse-order",
+      "lean_fragment": "deletionKappa2 v < deletionKappa2 u →\n        deletionEntropyBits n u ≤ deletionEntropyBits n v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63c3d2627d5267b6331341b4241060d102ca2e06",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target compares every pair of equal-length binary outputs at every positive deletion length. It encodes the direction in Table I as a weak entropy inequality for strictly unequal coefficients.",
+      "credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan posed the question in arXiv:1807.11609v1, 30 July 2018, §V final sentence, p. 10. TrureTuring supplies a later formal refutation at commit 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "motivation": "Section IV-E.3 uses Table I at n = 8 and m = 5 to suggest that the positional autocorrelation coefficient orders the posterior Shannon entropies even at finite lengths. Section V asks for that finite comparison.",
+      "statement": "Let $1\\le m<n$ be integers. A binary input word $y\\in\\{0,1\\}^n$ is chosen uniformly at random and $n-m$ of its positions are deleted independently of its letters, with all deletion masks of this size equally likely. For a received word $x\\in\\{0,1\\}^m$, write\n$$\\omega_x(y)=\\#\\{(i_1,\\ldots,i_m):1\\le i_1<\\cdots<i_m\\le n,\\ y_{i_j}=x_j\\text{ for every }j\\}.$$\nEach distinct index mask is counted separately. Put\n$$\\mu_{n,m}=\\binom{n}{m}2^{n-m},\\qquad p_x(y)=\\frac{\\omega_x(y)}{\\mu_{n,m}},\\qquad H_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_x(y)\\log_2 p_x(y),$$\nwith $0\\log_2 0=0$. Define the positional autocorrelation coefficient by\n$$\\kappa^2(x)=\\sum_{r=1}^m\\sum_{s=1}^m\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.$$\nIs it true that for every $1\\le m<n$ and every pair $u,v\\in\\{0,1\\}^m$,\n$$\\kappa^2(u)>\\kappa^2(v)\\quad\\Longrightarrow\\quad H_n(u)\\le H_n(v)?$$\nThis is the weak inverse ordering indicated by the descending $\\kappa^2$ column in Table I of the source. The target compares strictly different coefficients.",
+      "title": "Atashpendar–Mestel–Roscoe–Ryan question on finite deletion-channel entropy ordering by positional autocorrelation"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有 1 ≤ m < n 和任意同长二进制输出串量化。它按照表 I 的方向要求系数严格较大时后验熵弱较小。",
+      "credit": "Arash Atashpendar、David Mestel、A. W. Roscoe 与 Peter Y. A. Ryan 在 2018 年 7 月 30 日的 arXiv:1807.11609v1 第 10 页第 V 节末句提出该问题。后来 TrureTuring 在固定提交 28ebd83de70cc263bb273b1f5140cffafc25301c 给出形式化否证。",
+      "motivation": "原文第 10 页表 I 在 n = 8、m = 5 示范了位置自相关系数与后验香农熵的逆向排列。第 V 节询问有限长度的一般排序。",
+      "statement": "设整数 $m,n$ 满足 $1\\le m<n$。从 $\\{0,1\\}^n$ 中均匀随机选取二进制输入串 $y$，删除与字母取值无关的 $n-m$ 个位置，且所有该大小的删除掩码等可能。对于接收串 $x\\in\\{0,1\\}^m$，记\n$$\\omega_x(y)=\\#\\{(i_1,\\ldots,i_m):1\\le i_1<\\cdots<i_m\\le n,\\ y_{i_j}=x_j\\text{ 对所有 }j\\text{ 成立}\\}.$$\n每个不同的下标掩码分别计数。令\n$$\\mu_{n,m}=\\binom{n}{m}2^{n-m},\\qquad p_x(y)=\\frac{\\omega_x(y)}{\\mu_{n,m}},\\qquad H_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_x(y)\\log_2 p_x(y),$$\n约定 $0\\log_2 0=0$。定义位置自相关系数\n$$\\kappa^2(x)=\\sum_{r=1}^m\\sum_{s=1}^m\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.$$\n问对所有 $1\\le m<n$ 和任意一对 $u,v\\in\\{0,1\\}^m$，是否均有\n$$\\kappa^2(u)>\\kappa^2(v)\\quad\\Longrightarrow\\quad H_n(u)\\le H_n(v)?$$\n这是原文表 I 中按 $\\kappa^2$ 降序排列所体现的弱逆序关系。目标比较系数严格不同的情形。",
+      "title": "Atashpendar–Mestel–Roscoe–Ryan 的有限删除信道熵与位置自相关系数排序问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233625-791E-FiniteDeletionChannelKappa2EntropyOrdering",
+  "review_scope": {
+    "boundary_cases": "The no-deletion case has zero entropy for each output. The empty output has no pair with different coefficients. At two equal coefficient values the formal implication has a false premise.",
+    "correspondence": {
+      "conclusion": "For each admissible pair, κ²(v) < κ²(u) implies H_n(u) ≤ H_n(v).",
+      "correspondence": "List.sublists preserves index-mask multiplicities, the entropy sum extends the compatible support by zeros, and a shift to zero-based indices gives the identical two binomial factors.",
+      "definitions": "Projection-mask multiplicity and posterior Shannon entropy in bits are §III-A(d)–(g) and equations (1)–(3). The positional coefficient is equation (11) of §IV-D.",
+      "hypotheses": "Uniform binary input, uniform deletion mask conditional on its size, positive output length m, finite input length n > m and equal output lengths.",
+      "reviewer": "site-review-ZjzhJFY3rJEYle5f5wMDVdcG9p_zUjqIxFMkoZPgwUc",
+      "scope": "The last sentence of §V addresses the finite pairwise comparison. Conjecture IV.4 addresses coefficient minimization, and the preceding sentences of §V address asymptotic extrema.",
+      "source_statement": "arXiv:1807.11609v1, §V final sentence, p. 10, asks for the entropy ordering of finite words determined by κ². Section IV-E.3 and Table I supply the inverse direction."
+    },
+    "dependencies": "arXiv:1807.11609v1 §III-A, §IV-D, §IV-E.3 and §V. The frozen Lean environment is v4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Finite binary strings are represented by Fin k → Bool. Naturals encode lengths and mask counts, and reals encode the normalized entropy.",
+    "nonvacuity": "Table I covers positive lengths m = 5, n = 8. The two output words 00100 and 01110 at those lengths have distinct coefficients.",
+    "preparer": "site-publication-63c3d2627d5267b6331341b4241060d102ca2e06",
+    "reviewer": "site-review-ZjzhJFY3rJEYle5f5wMDVdcG9p_zUjqIxFMkoZPgwUc",
+    "source_sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f",
+    "target_digest": "f9e360a0b4914e60c45ff47aaa3b6ee02a6e996c1c658cebb8b46ab905f0874b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arash Atashpendar",
+      "David Mestel",
+      "A. W. Roscoe",
+      "Peter Y. A. Ryan"
+    ],
+    "locator": "arXiv:1807.11609v1, p. 10, §V final sentence and §IV-E.3 Table I. Definitions: pp. 3–4, §III-A(f)–(g), equations (1)–(3); p. 7, equation (11).",
+    "path": "README.md",
+    "prior_credit": "Atashpendar, Mestel, Roscoe and Ryan posed the finite ordering question in 2018 and proved asymptotic entropy minimization by constant output strings in Theorem IV.6. The TrureTuring project has a formal refutation at the pinned revision 28ebd83de70cc263bb273b1f5140cffafc25301c, D5.S3.Entropy.DeletionChannelEntropyOrdering.result, using n=8, m=5, u=00100 and v=01110. The proposed weak ordering fails strictly at these parameters.",
+    "revision": "63c3d2627d5267b6331341b4241060d102ca2e06",
+    "sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f"
+  },
+  "source_digest": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f",
+  "sources": {
+    "README.md": {
+      "sha256": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.List.Sublists\nimport Mathlib.Data.Fintype.Pi\n\nopen scoped BigOperators\n\n/-- Number of index masks that project the input word y onto x. -/\ndef deletionEmbeddingCount {m n : ℕ} (x : Fin m → Bool) (y : Fin n → Bool) : ℕ :=\n  ((List.ofFn y).sublists.filter (fun s => s = List.ofFn x)).length\n\n/-- The posterior Shannon entropy in bits (equations (1)–(3)). -/\nnoncomputable def deletionEntropyBits (n : ℕ) {m : ℕ} (x : Fin m → Bool) : ℝ :=\n  (∑ y : Fin n → Bool,\n    Real.negMulLog ((deletionEmbeddingCount x y : ℝ) /\n      ((Nat.choose n m * 2 ^ (n - m) : ℕ) : ℝ))) / Real.log 2\n\n/-- The positional autocorrelation coefficient κ² (equation (11)). -/\ndef deletionKappa2 {m : ℕ} (x : Fin m → Bool) : ℕ :=\n  ∑ r : Fin m, ∑ s : Fin m,\n    if x r = x s then\n      Nat.choose (r.val + s.val) r.val *\n        Nat.choose (2 * m - 2 - r.val - s.val) (m - 1 - r.val)\n    else 0\n\n/-- The finite-length inverse ordering proposed in Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → m < n →\n    ∀ u v : Fin m → Bool,\n      deletionKappa2 v < deletionKappa2 u →\n        deletionEntropyBits n u ≤ deletionEntropyBits n v\n",
+    "state": "preparing",
+    "target_digest": "f9e360a0b4914e60c45ff47aaa3b6ee02a6e996c1c658cebb8b46ab905f0874b"
+  },
+  "target_id": "proposition"
+}

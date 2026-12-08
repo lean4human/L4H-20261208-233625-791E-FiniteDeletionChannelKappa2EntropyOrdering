@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m = n the posterior is the point mass at the received word and its entropy is zero. For m = 0 there is a single output and no strict coefficient pair.",
+      "clause": "word-domain",
+      "conclusion": "The word types and length premises give the finite comparison domain.",
+      "definitions": "A function Fin m → Bool lists one binary letter for each indexed position.",
+      "dependencies": "arXiv:1807.11609v1 §I and §III-A(a)–(d), pp. 1, 3, and §IV-E.3 and §V, p. 10.",
+      "hypotheses": "Both outputs have length m and the input has length n. Conditioning on m fixes the number of deletions.",
+      "nonvacuity": "The lengths m = 5 and n = 8 in Table I are admissible and contain unequal-coefficient pairs.",
+      "quantifiers": "For every pair of positive finite lengths with m < n, compare every ordered pair of binary output words of length m.",
+      "scope_and_credit": "The authors compare words at fixed comparable lengths. The displayed parameters are an example of the question quantified over finite lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An incompatible input gives count zero. Repeated letters can give repeated matching list values from distinct masks.",
+      "clause": "embedding-count",
+      "conclusion": "The list length equals the embedding multiplicity ω_x(y) in the manuscript.",
+      "definitions": "List.ofFn enumerates positions in order. List.sublists contains one occurrence for each subset of positions, and filtering by the value x retains the multiplicity.",
+      "dependencies": "arXiv:1807.11609v1 §III-A(c)–(f), p. 3, and Mathlib Data.List.Sublists.",
+      "hypotheses": "A retained position set is strictly increasing when read in order and has size m whenever its selected list equals x.",
+      "nonvacuity": "For x = 0 and y = 00 the count is two.",
+      "quantifiers": "For every length-m output x and length-n input y, count all retained-position masks realizing x.",
+      "scope_and_credit": "The source conditions on a channel output and weights input words by numbers of index masks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero embedding count has zero contribution under Real.negMulLog. Thus the sum over all inputs equals the sum over the compatible inputs.",
+      "clause": "posterior-entropy",
+      "conclusion": "The normalized entropy is H_n(x) of equations (1)–(3).",
+      "definitions": "Every retained mask fixes m bits and allows 2^(n−m) choices of the remaining bits. The posterior is ω divided by the resulting total mask count. Real.negMulLog and division by Real.log 2 give Shannon entropy in bits.",
+      "dependencies": "arXiv:1807.11609v1 §III-A(b), (g), pp. 3–4, and Mathlib Real.negMulLog.",
+      "hypotheses": "The uniform input and uniform size-m masks yield the weights by Bayes' rule. The denominator is positive for m < n.",
+      "nonvacuity": "At m = 5 and n = 8 the total multiplicity is 448 for each output.",
+      "quantifiers": "For each fixed n, m and x the sum ranges over all binary input words of length n.",
+      "scope_and_credit": "Section IV-E.3 invokes H_n from equation (3) and Table I labels the entropy column H.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 1 the only term is one and the implication between distinct coefficients is vacuous.",
+      "clause": "positional-autocorrelation",
+      "conclusion": "The natural-valued sum equals the exact positional coefficient κ² in equation (11).",
+      "definitions": "Moving from paper positions r,s to Lean indices i=r−1,j=s−1 gives choose(i+j,i) and choose(2m−2−i−j,m−1−i), multiplied by the indicator of equal letters.",
+      "dependencies": "arXiv:1807.11609v1 §IV-D equation (11), p. 7, and Mathlib Nat.choose.",
+      "hypotheses": "Both indices lie in Fin m, so all the displayed integer quantities converted to natural subtraction are nonnegative.",
+      "nonvacuity": "At length five the words 00100 and 01110 give 450 and 410.",
+      "quantifiers": "For each word of length m, sum over all ordered pairs of positions including the diagonal.",
+      "scope_and_credit": "The related Conjecture IV.4 asks which words minimize this same coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen conjecture leaves tied coefficients unconstrained. The strict inversion at n = 8 and m = 5 also defeats a strict inverse ordering.",
+      "clause": "finite-inverse-order",
+      "conclusion": "Larger κ²(u) predicts H_n(u) at most H_n(v).",
+      "definitions": "Section V asks about entropy ordering determined by κ² and the decreasing κ² column of Table I corresponds to increasing entropy.",
+      "dependencies": "arXiv:1807.11609v1 §IV-E.3, Table I and §V final sentence, p. 10. Later fixed TrureTuring declaration D5.S3.Entropy.DeletionChannelEntropyOrdering.result.",
+      "hypotheses": "The frozen proposition compares strictly distinct coefficients and encodes the weak inverse inequality suggested by the table.",
+      "nonvacuity": "For 00100 and 01110 the larger coefficient occurs together with strictly larger entropy.",
+      "quantifiers": "For each admissible m,n and ordered same-length pair u,v the implication holds if the comparison is true.",
+      "scope_and_credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan posed this finite pairwise question. The asymptotic constant-word minimum and the alternating-word subquestions have different quantifiers and conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58d23dd99d2890565972925ccc8a62c10128571cd5f3735d76a2f5d67b420e70",
+  "repository": "lean4human/L4H-20261208-233625-791E-FiniteDeletionChannelKappa2EntropyOrdering",
+  "reviewer_operation": "site-review-ZjzhJFY3rJEYle5f5wMDVdcG9p_zUjqIxFMkoZPgwUc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, both published language fields, and the Lean target agree on lengths, the common output alphabet, multiplicities of increasing index masks, normalization, Shannon entropy in bits, and the binomial formula for the positional coefficient. Table I fixes the inverse direction and §V asks about finite n and m. The weak inequality with a strict coefficient gap expresses the necessary pairwise comparison, with the same strict counterexample refuting stronger inverse-order readings. The authors and 2018 date are verified on the fixed preprint.",
+  "source_digest": "16935536ec2d7606e0369a1f41f755da4df1ccb670ee0606446607fef980989f",
+  "target_id": "proposition"
+}
